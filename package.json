@@ -2,7 +2,7 @@
   "name": "eav-e-portfolio",
   "version": "3.0.0",
   "private": true,
-  "description": "Edwin Alexander Vargas — frontend developer portfolio",
+  "description": "Edwin Alexander Vargas — Frontend Developer portfolio",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
