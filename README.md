@@ -6,9 +6,10 @@ Personal portfolio: featured projects, skills, background and contact.
 
 ## Built with
 
-- Semantic HTML
-- Tailwind CSS v4 (CLI), with design tokens in `src/input.css`
-- A small vanilla JS module (`Assets/js/main.js`): theme toggle, mobile menu, scroll reveal, contact form
+- [Astro](https://astro.build) with React islands: the page ships as static HTML, and React loads only for the interactive pieces that need it
+- React + TypeScript for islands ([Border Beam](https://libraries.dev/beam) on the contact form)
+- Tailwind CSS v4 (Vite plugin), with design tokens in `src/styles/global.css`
+- A small vanilla JS module (`src/scripts/main.js`): theme toggle, mobile menu, scroll reveal, contact form
 - EmailJS for the contact form, loaded only when a message is sent
 - Self-hosted Geist and Inter variable fonts; WebP/AVIF images
 - Tech logos from [Devicon](https://devicon.dev) (MIT)
@@ -25,10 +26,11 @@ Personal portfolio: featured projects, skills, background and contact.
 
 ```bash
 npm install
-npm run dev     # watch src/input.css -> Assets/css/main.css
-npm run build   # minified build
+npm run dev       # local dev server at http://localhost:4321
+npm run build     # static build into dist/
+npm run preview   # serve the built site
 ```
 
-Serve the folder with any static server (for example VS Code Live Server or `npx serve .`).
+Sections live in `src/components/`, the page shell (head, meta, theme script) in `src/layouts/Layout.astro`, and static files (images, fonts, resume) in `public/Assets/`.
 
-On deploy, Vercel runs `npm run build`, which compiles the CSS and copies `index.html` and `Assets/` into `dist/` (the folder Vercel serves). `dist/` is git-ignored.
+Vercel runs `npm run build` and serves `dist/`.

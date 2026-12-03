@@ -1,22 +1,17 @@
 @import "tailwindcss";
 
-/* Scan only the real source files. */
-@source not "../node_modules";
-@source not "../Assets/css";
-@source not "../Assets/fonts";
-@source not "../Assets/img";
 
 /* ---------- Fonts (self-hosted, preloaded in <head>) ---------- */
 @font-face {
   font-family: "Geist";
-  src: url("../fonts/geist-variable.woff2") format("woff2");
+  src: url("/Assets/fonts/geist-variable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Inter";
-  src: url("../fonts/inter-variable.woff2") format("woff2");
+  src: url("/Assets/fonts/inter-variable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
