@@ -7,7 +7,7 @@ type Theme = "dark" | "light";
 const readTheme = (): Theme =>
   typeof document !== "undefined" && document.documentElement.dataset.theme === "light" ? "light" : "dark";
 
-/** Gold beam around the contact form that follows the site's theme toggle. */
+/** Gold glow pulsing outward around the contact form that follows the site's theme toggle. */
 export default function ContactBeam({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>("dark");
 
@@ -19,7 +19,7 @@ export default function ContactBeam({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <BorderBeam size="md" colorVariant="gold" strength={0.7} theme={theme} borderRadius={16}>
+    <BorderBeam size="pulse-outside" colorVariant="gold" staticColors strength={0.7} theme={theme} borderRadius={16}>
       {children}
     </BorderBeam>
   );
