@@ -13,12 +13,11 @@ import { AccentStreaks, PatternTexture } from "@/components/ui/elegant-dark-patt
 
 <Layout>
   <Header />
-  <main id="main" tabindex="-1" class="relative isolate outline-none">
+  <main id="main" tabindex="-1" class="relative isolate overflow-x-clip outline-none">
     <!-- Page backdrop: continues the hero's grain and dot grid (same origin, so they line up),
-         a soft accent glow mid-page, and the hero's streaks mirrored into the bottom-right corner. -->
+         and the hero's streaks mirrored into the bottom-right corner. Section glows live in SectionGlow.astro. -->
     <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
       <PatternTexture />
-      <div class="page-glow absolute top-[38%] -right-[25%] size-[56rem] max-w-none rounded-full"></div>
       <div class="absolute inset-x-0 bottom-0 h-[min(56rem,60%)] opacity-70">
         <AccentStreaks className="rotate-180" />
       </div>
