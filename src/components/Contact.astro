@@ -44,7 +44,16 @@ import ContactBeam from "./ContactBeam.tsx";
             <label for="message" class="text-sm font-medium text-fg">Message</label>
             <textarea id="message" name="message" rows="5" required class="input mt-2 h-36 resize-none"></textarea>
           </div>
-          <button type="submit" class="btn-primary w-full py-3 text-base disabled:opacity-60" data-submit>Send message</button>
+          <button
+            type="submit"
+            class="btn-primary group w-full py-3 text-base transition-colors duration-300 disabled:cursor-default data-[state=sent]:bg-success data-[state=sent]:hover:bg-success"
+            data-submit
+            data-state="idle"
+          >
+            <span class="hidden size-4 animate-spin rounded-full border-2 border-current border-r-transparent group-data-[state=sending]:inline-block" aria-hidden="true"></span>
+            <svg class="hidden size-4 group-data-[state=sent]:inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+            <span data-submit-label>Send message</span>
+          </button>
           <p class="min-h-6 text-sm" role="status" aria-live="polite" data-form-status></p>
         </form>
       </ContactBeam>

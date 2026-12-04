@@ -91,6 +91,14 @@ function setStatus(message, tone) {
   status.className = `min-h-6 text-sm ${tone === "error" ? "text-danger" : tone === "success" ? "text-success" : "text-muted"}`;
 }
 
+// Button states: idle -> sending (spinner) -> sent (green, check), or back to idle on error.
+const submitLabels = { idle: "Send message", sending: "Sending…", sent: "Message Sent!" };
+function setSubmit(state) {
+  submit.dataset.state = state;
+  submit.disabled = state !== "idle";
+  submit.querySelector("[data-submit-label]").textContent = submitLabels[state];
+}
+
 form?.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!form.checkValidity()) {
@@ -99,18 +107,30 @@ form?.addEventListener("submit", async (e) => {
     firstInvalid?.focus();
     return;
   }
-  submit.disabled = true;
-  setStatus("Sending…");
+  setSubmit("sending");
+  // Screen readers don't announce a button's text change, so say it in the live region too.
+  // The text is visually hidden: the button already shows it.
+  status.className = "min-h-6 text-sm";
+  status.innerHTML = '<span class="sr-only">Sending your message…</span>';
   try {
     const emailjs = await loadEmailJS();
     await emailjs.sendForm(EMAILJS.service, EMAILJS.template, form, { publicKey: EMAILJS.publicKey });
     form.reset();
-    setStatus("Thanks! Your message is on its way. I'll get back to you soon.", "success");
+    setSubmit("sent");
+    setStatus("Thanks, I'll get back to you soon.", "success");
+    // Starting a new message puts the button back to "Send message".
+    form.addEventListener(
+      "input",
+      () => {
+        setSubmit("idle");
+        setStatus("");
+      },
+      { once: true },
+    );
   } catch (err) {
     console.error("Contact form failed:", err?.status, err?.text ?? err);
+    setSubmit("idle");
     setStatus(`Something went wrong. Please email me directly at ${EMAIL}.`, "error");
-  } finally {
-    submit.disabled = false;
   }
 });
 
