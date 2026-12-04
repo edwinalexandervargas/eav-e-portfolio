@@ -406,8 +406,12 @@
   .gt-caret[data-shape="underscore"] { width: 0.52em; height: 0.07em; margin-right: -0.52em; vertical-align: -0.06em; }
   .gt-caret[data-blink] { animation: gt-blink 1.06s steps(1, end) infinite; }
   .gt-sweep > span { animation: gt-sweep 650ms ease-in-out; }
+  /* The highlight is a band shorter than the line height, so wrapped lines
+     never overlap (a plain background fills the font's ~1.2em content box,
+     taller than the 1.08 line height). Clone gives each line its own band. */
   .gt-selected {
-    background: color-mix(in srgb, var(--gt-accent) 35%, transparent);
+    background: linear-gradient(var(--gt-select), var(--gt-select)) center / 100% 0.96em no-repeat;
+    --gt-select: color-mix(in srgb, var(--gt-accent) 35%, transparent);
     border-radius: 0.06em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;

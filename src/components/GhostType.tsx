@@ -356,7 +356,7 @@ export default function GhostType({
                 ))}
               </span>
             ) : (
-              <span className={s.phase === "selecting" ? "gt-selected" : undefined}>{accepted}</span>
+              <SelectableEnding text={accepted} selected={s.phase === "selecting"} />
             ))}
           {showCaret && <span className="gt-caret" data-shape={caret} data-blink={blink || undefined} />}
           {ghost.length > 0 && (
@@ -370,5 +370,17 @@ export default function GhostType({
         </span>
       </span>
     </Root>
+  );
+}
+
+/** Accepted ending; when selected, the leading space stays outside the highlight. */
+function SelectableEnding({ text, selected }: { text: string; selected: boolean }) {
+  if (!selected) return <span>{text}</span>;
+  const lead = text.match(/^\s*/)?.[0] ?? "";
+  return (
+    <span>
+      {lead}
+      <span className="gt-selected">{text.slice(lead.length)}</span>
+    </span>
   );
 }
