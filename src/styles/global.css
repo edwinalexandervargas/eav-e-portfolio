@@ -166,6 +166,14 @@
 }
 :root:not([data-theme="light"]) .todo { color: var(--color-amber-300); }
 
+/* Soft accent glow in the page backdrop (src/pages/index.astro) */
+.page-glow {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c-accent) 9%, transparent), transparent);
+}
+:root[data-theme="light"] .page-glow {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c-accent) 6%, transparent), transparent);
+}
+
 /* ---------- Skills logo ring ---------- */
 @property --spin {
   syntax: "<angle>";
