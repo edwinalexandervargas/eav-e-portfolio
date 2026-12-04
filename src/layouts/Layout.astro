@@ -1,0 +1,68 @@
+---
+import "../styles/global.css";
+import IconSprite from "../components/IconSprite.astro";
+import SkipLink from "../components/SkipLink.astro";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edwin Alexander Vargas · Frontend Developer (React &amp; TypeScript)</title>
+    <meta
+      name="description"
+      content="Edwin Alexander Vargas is a Frontend Developer in the Los Angeles area. Nine years untangling complex workflows in healthcare revenue cycle, now building React and TypeScript apps that people use."
+    />
+    <link rel="canonical" href="https://edwinvargas.dev/" />
+    <meta name="theme-color" content="#0a0a0b" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Edwin Alexander Vargas" />
+    <meta property="og:title" content="Edwin Alexander Vargas · Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Nine years untangling complex workflows. Now I build the software for them."
+    />
+    <meta property="og:url" content="https://edwinvargas.dev/" />
+    <meta property="og:image" content="https://edwinvargas.dev/Assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Edwin Alexander Vargas, Frontend Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Edwin Alexander Vargas · Frontend Developer" />
+    <meta
+      name="twitter:description"
+      content="Nine years untangling complex workflows. Now I build the software for them."
+    />
+    <meta name="twitter:image" content="https://edwinvargas.dev/Assets/og-image.png" />
+
+    <link rel="icon" href="/Assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/Assets/apple-touch-icon.png" />
+
+    <!-- Set theme before first paint: saved choice, else system preference, else dark -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        try {
+          var t = localStorage.getItem("theme");
+          if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          if (t === "light") d.dataset.theme = "light";
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preload" href="/Assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/Assets/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <IconSprite />
+    <SkipLink />
+    <slot />
+    <script>
+      import "../scripts/main.js";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+<header class="sticky top-0 z-50 border-b border-border/60 bg-bg/75 backdrop-blur-md supports-[backdrop-filter]:bg-bg/60">
+  <nav class="container-page flex h-16 items-center justify-between gap-4" aria-label="Main">
+    <a href="#top" class="-m-1 flex items-center rounded-md p-1 text-fg">
+      <span class="sr-only">Edwin Alexander Vargas, back to top</span>
+      <!-- EV logo (from Figma). Colors follow the theme tokens. -->
+      <svg viewBox="8 8 44 16" width="66" height="24" aria-hidden="true">
+        <path d="M8.5 16L14.125 10.375H17.6605L12.0355 16L17.6605 21.625H14.125L8.5 16Z" fill="var(--c-muted)" />
+        <path d="M19.5535 8.5H28.5535V11H22.0535V14.75H27.0535V17.25H22.0535V21H28.5535V23.5H19.5535V8.5Z" fill="currentColor" />
+        <path d="M30.4465 8.5H33.0817L35.4465 15.5943V23.5L30.4465 8.5Z" fill="var(--c-accent)" />
+        <path d="M35.4465 23.5V15.5943L37.8113 8.5H40.4465L35.4465 23.5Z" fill="var(--c-accent)" />
+        <path d="M51.5 16L45.875 10.375H42.3395L47.9645 16L42.3395 21.625H45.875L51.5 16Z" fill="var(--c-muted)" />
+      </svg>
+    </a>
+
+    <ul class="hidden items-center gap-1 md:flex">
+      <li><a href="#projects" class="rounded-pill px-3 py-2 text-sm text-muted transition-colors hover:text-fg">Projects</a></li>
+      <li><a href="#skills" class="rounded-pill px-3 py-2 text-sm text-muted transition-colors hover:text-fg">Skills</a></li>
+      <li><a href="#about" class="rounded-pill px-3 py-2 text-sm text-muted transition-colors hover:text-fg">About</a></li>
+      <li><a href="#contact" class="rounded-pill px-3 py-2 text-sm text-muted transition-colors hover:text-fg">Contact</a></li>
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-theme-toggle
+        class="grid size-10 place-items-center rounded-pill text-muted transition-colors hover:bg-surface-2 hover:text-fg"
+        aria-label="Switch to light theme"
+      >
+        <svg class="size-5" aria-hidden="true"><use href="#i-sun" data-theme-icon /></svg>
+      </button>
+      <a href="/Assets/Resume.pdf" download="Edwin-Alexander-Vargas-Resume.pdf" class="btn-secondary hidden px-4 py-2 sm:inline-flex">
+        <svg class="size-4" aria-hidden="true"><use href="#i-download" /></svg>
+        Resume
+      </a>
+      <button
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="grid size-10 place-items-center rounded-pill text-muted transition-colors hover:bg-surface-2 hover:text-fg md:hidden"
+      >
+        <span class="sr-only">Menu</span>
+        <svg class="menu-icon size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="menu-line menu-line-top" d="M4 7h16" />
+          <path class="menu-line menu-line-mid" d="M4 12h16" />
+          <path class="menu-line menu-line-bot" d="M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="mobile-menu md:hidden" data-menu>
+    <div class="mobile-menu-inner">
+      <ul class="container-page flex flex-col border-t border-border/60 py-3">
+        <li style="--i: 0"><a href="#projects" class="block rounded-lg px-2 py-3 text-fg hover:bg-surface-2">Projects</a></li>
+        <li style="--i: 1"><a href="#skills" class="block rounded-lg px-2 py-3 text-fg hover:bg-surface-2">Skills</a></li>
+        <li style="--i: 2"><a href="#about" class="block rounded-lg px-2 py-3 text-fg hover:bg-surface-2">About</a></li>
+        <li style="--i: 3"><a href="#contact" class="block rounded-lg px-2 py-3 text-fg hover:bg-surface-2">Contact</a></li>
+        <li style="--i: 4" class="pt-2 sm:hidden">
+          <a href="/Assets/Resume.pdf" download="Edwin-Alexander-Vargas-Resume.pdf" class="btn-secondary w-full">
+            <svg class="size-4" aria-hidden="true"><use href="#i-download" /></svg>
+            Download resume
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>

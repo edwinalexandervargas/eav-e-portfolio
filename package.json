@@ -1,15 +1,25 @@
 {
   "name": "eav-e-portfolio",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Edwin Alexander Vargas \u2014 frontend developer portfolio",
+  "description": "Edwin Alexander Vargas — Frontend Developer portfolio",
   "scripts": {
-    "dev": "tailwindcss -i ./src/input.css -o ./Assets/css/main.css --watch",
-    "build:css": "tailwindcss -i ./src/input.css -o ./Assets/css/main.css --minify",
-    "build": "npm run build:css && rm -rf dist && mkdir dist && cp -R index.html Assets dist/"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.3.5"
-  }
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "border-beam": "^1.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "type": "module"
 }
