@@ -3,16 +3,20 @@
  * Soft accent glow anchored to the top corner of a section. Alternating sides
  * section by section makes the glows read as one diagonal zigzag down the page.
  * The parent section needs `relative`; <main> clips the sideways overflow.
+ * By default the glow spills into the section above; pass spill={false} when
+ * that section has an opaque background (the hero), which would cut it off.
  */
 interface Props {
   side: "left" | "right";
+  spill?: boolean;
 }
-const { side } = Astro.props;
+const { side, spill = true } = Astro.props;
 ---
 <div
   class:list={[
-    "page-glow pointer-events-none absolute -top-32 -z-10 size-[36rem] max-w-none rounded-full md:size-[48rem]",
+    "page-glow pointer-events-none absolute -z-10 size-[36rem] max-w-none rounded-full md:size-[48rem]",
     side === "left" ? "-left-72 md:-left-88" : "-right-72 md:-right-88",
+    spill ? "-top-32" : "top-0",
   ]}
   aria-hidden="true"
 ></div>
