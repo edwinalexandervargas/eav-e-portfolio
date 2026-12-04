@@ -1,0 +1,127 @@
+<!doctype html>
+<!--
+  Résumé source for public/Assets/Resume.pdf. To update the PDF after editing:
+  open this file in Chrome → Print → Destination "Save as PDF", Paper "Letter",
+  Margins "None", "Background graphics" on → save over public/Assets/Resume.pdf.
+  Not part of the site build (it lives outside src/ and public/).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Edwin Alexander Vargas — Frontend Developer Resume</title>
+<style>
+  @font-face { font-family: "Geist"; src: url("../public/Assets/fonts/geist-variable.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Inter"; src: url("../public/Assets/fonts/inter-variable.woff2") format("woff2"); font-weight: 100 900; }
+  @page { size: letter; margin: 0; }
+  :root { --ink: #18181b; --muted: #52525b; --gold: #8a5a0c; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { width: 8.5in; padding: 24pt 39pt 0 39.75pt; font: 400 9.3pt/1.37 "Inter", sans-serif; color: var(--ink); }
+  a { color: inherit; text-decoration: none; }
+  h1 { font: 700 24pt/1.15 "Geist", sans-serif; letter-spacing: -0.02em; }
+  .role { margin-top: 4pt; font: 500 10.5pt/1.3 "Geist", sans-serif; color: var(--gold); }
+  .contact { margin-top: 6pt; font-size: 8.8pt; color: var(--muted); }
+  .contact span { margin: 0 4pt; }
+  hr { margin: 8.5pt 0 0; border: 0; border-top: 0.75pt solid var(--ink); }
+  h2 { margin: 10.5pt 0 6pt; font: 700 9.6pt/1.2 "Geist", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+  hr + h2 { margin-top: 10pt; }
+  .skills p { margin-top: 1pt; }
+  b { font-weight: 600; }
+  .item { margin-top: 7pt; }
+  h2 + .item { margin-top: 0; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .head b + .sub::before { content: " · "; color: var(--ink); }
+  .sub { color: var(--muted); }
+  .meta { font-size: 8.8pt; color: var(--muted); white-space: nowrap; }
+  .tech { margin-top: 0.5pt; font-size: 8.6pt; color: var(--muted); }
+  ul { list-style: none; margin-top: 2pt; }
+  li { position: relative; padding-left: 13pt; margin-top: 1pt; }
+  li::before { content: ""; position: absolute; left: 3pt; top: 0.56em; width: 2.25pt; height: 2.25pt; background: var(--muted); }
+</style>
+</head>
+<body>
+  <h1>Edwin Alexander Vargas</h1>
+  <p class="role">Frontend Developer · React &amp; TypeScript</p>
+  <p class="contact">
+    Los Angeles, CA<span>·</span><a href="mailto:edwin@edwinvargas.dev">edwin@edwinvargas.dev</a><span>·</span><a href="https://edwinvargas.dev/">edwinvargas.dev</a><span>·</span><a href="https://github.com/edwinalexandervargas">github.com/edwinalexandervargas</a><span>·</span><a href="https://www.linkedin.com/in/edwin-alexander-vargas-613391263/">LinkedIn</a>
+  </p>
+  <hr />
+
+  <h2>Summary</h2>
+  <p>
+    Frontend developer building React and TypeScript apps that people use: a client's business website, a multiplayer poker
+    game and Kingpin, a bowling league tracker. Brings 9+ years in healthcare revenue cycle, working in rules-heavy,
+    accuracy-critical workflows with non-technical teams. Bilingual in English and Spanish.
+  </p>
+
+  <h2>Technical skills</h2>
+  <div class="skills">
+    <p><b>Frontend:</b> React, TypeScript, JavaScript, Next.js, HTML, CSS, Tailwind CSS, Redux Toolkit, Zustand, Three.js, GSAP</p>
+    <p><b>Backend &amp; data:</b> Firebase (Auth, Firestore, Cloud Functions, Hosting), Supabase, REST APIs, Axios, Stripe, EmailJS</p>
+    <p><b>Testing:</b> Vitest, unit testing, test-first development</p>
+    <p><b>Tools &amp; workflow:</b> Git &amp; GitHub, feature branches and pull-request reviews, Vite, Vercel</p>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="item">
+    <div class="head"><p><b>AP Plumbing &amp; Rooter</b><span class="sub">Client website</span></p><a class="meta" href="https://applumbingrooter.com/">applumbingrooter.com</a></div>
+    <p class="tech">React, Vite, Tailwind CSS, Firebase, Firestore, EmailJS</p>
+    <ul>
+      <li>Built and maintain the website for a Los Angeles plumbing business: services, customer reviews and quote requests.</li>
+      <li>Redesigned and rebuilt the site as a second version, deployed it on Vercel and moved the live domain to it.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><p><b>Poker Table</b></p><a class="meta" href="https://poker-fb69e.web.app/">poker-fb69e.web.app</a></div>
+    <p class="tech">React, TypeScript, Vite, Zustand, Tailwind CSS, Firebase, Cloud Functions, Vitest</p>
+    <ul>
+      <li>Play-money Texas Hold'em for 2 to 8 friends across devices; a server deals every hand and checks every move.</li>
+      <li>Wrote the game engine test-first, covered by 340+ Vitest tests, and kept a decision log documenting architecture choices.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><p><b>Kingpin</b><span class="sub">Bowling league tracker</span></p><a class="meta" href="https://bowling-tracker-one.vercel.app/">bowling-tracker-one.vercel.app</a></div>
+    <p class="tech">React, TypeScript, Vite, Tailwind CSS, Zustand, Supabase, Vitest</p>
+    <ul>
+      <li>Ball-by-ball score sheets, pin-leave tracking and stats by oil pattern, synced across devices with Supabase.</li>
+      <li>Live bingo and 3-6-9 side pots that update as you score, a no-account guest mode, and 310+ Vitest tests.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><p><b>NFT Marketplace</b><span class="sub">Frontend Simplified virtual internship</span></p><a class="meta" href="https://edwin-internship.vercel.app/">edwin-internship.vercel.app</a></div>
+    <p class="tech">React, Axios, Bootstrap</p>
+    <ul>
+      <li>Turned a static marketplace into a dynamic React app: API-driven carousels, dynamic routes, skeleton loading, pagination and sorting.</li>
+      <li>Shipped each feature on its own Git branch through pull requests reviewed by a senior developer.</li>
+    </ul>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="item">
+    <div class="head"><p><b>Special Projects Analyst, Collections</b><span class="sub">Hollywood Presbyterian Medical Center</span></p><span class="meta">Jan 2024 – Present</span></div>
+    <ul>
+      <li>Recovered $5M+ in underpaid and denied claims through auditing and appeals.</li>
+      <li>Spotted a full year of underpayments from one payer and led the appeals that recovered $1.5M+ in one effort.</li>
+      <li>Build tracking logs and underpayment analyses in Excel; escalate recurring issues directly with health plans.</li>
+      <li>Interpret contracts and compliance rules to keep high-volume account work accurate.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><p><b>ER / Outpatient Admitting Representative</b><span class="sub">Hollywood Presbyterian Medical Center</span></p><span class="meta">Aug 2020 – Jan 2024</span></div>
+    <ul>
+      <li>Primary contact between patients, physicians and departments; supervised up to 5 staff on high-volume shifts.</li>
+      <li>Caught eligibility issues early to prevent downstream billing delays.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="head"><p><b>Patient Access Representative</b><span class="sub">Community Hospital of Huntington Park</span></p><span class="meta">Mar 2017 – Aug 2020</span></div>
+    <ul>
+      <li>Verified coverage and secured authorizations before admission across multiple insurance types.</li>
+    </ul>
+  </div>
+
+  <h2>Education</h2>
+  <p><b>B.S. Biology, Cellular &amp; Molecular</b> · California State University, Dominguez Hills</p>
+  <p style="margin-top: 2pt"><b>Frontend Simplified</b> · Frontend developer program and virtual internships (React, Next.js, TypeScript, Tailwind CSS)</p>
+</body>
+</html>
