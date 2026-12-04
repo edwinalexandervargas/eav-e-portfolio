@@ -14,6 +14,7 @@ import GhostType from "./GhostType.tsx";
 
     <p class="reveal mt-8 font-display text-lg text-muted">Hi, I'm Edwin Alexander Vargas. Nine years untangling complex workflows.</p>
     <div class="reveal mt-3 max-w-4xl">
+      {/* streamBy="char" streams at streamSpeed / 3, so 135 = 45ms per letter, matching typeSpeed */}
       <GhostType
         client:load
         as="h1"
@@ -23,11 +24,12 @@ import GhostType from "./GhostType.tsx";
         textColor="var(--c-fg)"
         accentColor="var(--c-accent)"
         align="left"
-        prefill
         startOnView={false}
         pauseOnHover={false}
         thinkDelay={250}
-        streamSpeed={55}
+        typeSpeed={45}
+        streamBy="char"
+        streamSpeed={135}
         acceptDelay={850}
         holdDelay={1500}
       />
