@@ -1,3 +1,6 @@
+---
+import GhostType from "./GhostType.tsx";
+---
 <section id="top" class="relative isolate overflow-hidden" aria-labelledby="hero-title">
   <div class="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
   <div class="container-page pt-12 pb-24 md:pt-32 md:pb-36">
@@ -10,10 +13,18 @@
     </p>
 
     <p class="reveal mt-8 font-display text-lg text-muted">Hi, I'm Edwin Alexander Vargas.</p>
-    <h1 id="hero-title" class="reveal mt-3 max-w-4xl text-hero font-semibold">
-      Nine years untangling complex workflows. Now I build
-      <span class="text-accent">the software</span> for them.
-    </h1>
+    <div class="reveal mt-3 max-w-4xl">
+      <GhostType
+        client:load
+        as="h1"
+        id="hero-title"
+        text="Nine years untangling complex workflows. Now I build"
+        completions={[" the software for them.", " fast, accessible React interfaces.", " with React and TypeScript."]}
+        textColor="var(--c-fg)"
+        accentColor="var(--c-accent)"
+        align="left"
+      />
+    </div>
     <p class="reveal mt-6 max-w-2xl text-lead text-muted">
       I learn by building. I take an idea, break it a few times, and keep going until it comes to life.
     </p>

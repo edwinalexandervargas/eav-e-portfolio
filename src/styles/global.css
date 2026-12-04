@@ -371,6 +371,64 @@
 [aria-expanded="true"] .menu-line-mid { opacity: 0; }
 [aria-expanded="true"] .menu-line-bot { translate: 0 -5px; rotate: -45deg; }
 
+/* ---------- Ghost Type headline (src/components/GhostType.tsx) ---------- */
+@layer components {
+  .ghost-type {
+    display: block;
+    font-size: min(var(--gt-size, 58px), 11vw);
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ghost-type[data-align="left"] { text-align: left; }
+  .ghost-type[data-align="right"] { text-align: right; }
+  .gt-stage {
+    display: inline-grid;
+    max-width: 100%;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  /* every sentence sits in the same cell, so the tallest one reserves the space */
+  .gt-stage > * { grid-area: 1 / 1; }
+  .gt-sizer { visibility: hidden; }
+  .gt-ghost { opacity: var(--gt-ghost, 0.38); }
+  .gt-ghost > span { animation: gt-fade 180ms ease-out; }
+  .gt-caret {
+    display: inline-block;
+    width: 0.07em;
+    height: 0.92em;
+    margin-right: -0.07em;
+    vertical-align: -0.1em;
+    border-radius: 1px;
+    background: var(--gt-accent);
+  }
+  .gt-caret[data-shape="block"] { width: 0.52em; margin-right: -0.52em; opacity: 0.55; }
+  .gt-caret[data-shape="underscore"] { width: 0.52em; height: 0.07em; margin-right: -0.52em; vertical-align: -0.06em; }
+  .gt-caret[data-blink] { animation: gt-blink 1.06s steps(1, end) infinite; }
+  .gt-sweep > span { animation: gt-sweep 650ms ease-in-out; }
+  .gt-selected {
+    background: color-mix(in srgb, var(--gt-accent) 35%, transparent);
+    border-radius: 0.06em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .gt-hint {
+    display: inline-block;
+    margin-left: 0.35em;
+    padding: 0.2em 0.55em;
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-radius: 0.45em;
+    font: 500 max(0.24em, 11px) / 1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0;
+    vertical-align: middle;
+    opacity: 0.6;
+    animation: gt-fade 200ms ease-out;
+  }
+}
+@keyframes gt-blink { 50% { opacity: 0; } }
+@keyframes gt-fade { from { opacity: 0; } }
+@keyframes gt-sweep { 40% { color: var(--gt-accent); } }
+
 /* Scroll reveal (only when JS is running, so content is never hidden without it) */
 .js .reveal {
   opacity: 0;
