@@ -31,8 +31,6 @@
   --c-on-accent: #0a0a0b;
   --c-success: #34d399;
   --c-danger: #f87171;
-  --c-grid: rgb(255 255 255 / 0.05);
-  --c-glow: rgb(232 176 75 / 0.14);
   --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.5);
   --shadow-card-hover: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 2px 4px rgb(0 0 0 / 0.4), 0 20px 40px -12px rgb(0 0 0 / 0.6);
 }
@@ -49,8 +47,6 @@
   --c-on-accent: #ffffff;
   --c-success: #047857;
   --c-danger: #b91c1c;
-  --c-grid: rgb(0 0 0 / 0.05);
-  --c-glow: rgb(138 90 12 / 0.10);
   --shadow-card: 0 1px 2px rgb(16 16 20 / 0.06), 0 8px 24px -12px rgb(16 16 20 / 0.12);
   --shadow-card-hover: 0 2px 4px rgb(16 16 20 / 0.06), 0 20px 40px -16px rgb(16 16 20 / 0.2);
 }
@@ -169,16 +165,6 @@
   @apply rounded-md border border-dashed border-amber-500/70 bg-amber-500/10 px-1.5 py-0.5 font-mono text-xs text-amber-800;
 }
 :root:not([data-theme="light"]) .todo { color: var(--color-amber-300); }
-
-/* Hero grid background */
-.hero-grid {
-  background-image:
-    radial-gradient(60% 50% at 50% 0%, var(--c-glow), transparent 70%),
-    linear-gradient(to right, var(--c-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--c-grid) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
-  mask-image: linear-gradient(to bottom, black 55%, transparent);
-}
 
 /* ---------- Skills logo ring ---------- */
 @property --spin {

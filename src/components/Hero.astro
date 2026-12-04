@@ -1,8 +1,9 @@
 ---
 import GhostType from "./GhostType.tsx";
+import { DarkGradientBg } from "@/components/ui/elegant-dark-pattern";
 ---
 <section id="top" class="relative isolate overflow-hidden" aria-labelledby="hero-title">
-  <div class="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+  <DarkGradientBg className="min-h-0">
   <div class="container-page pt-12 pb-24 md:pt-32 md:pb-36">
     <p class="reveal inline-flex items-center gap-2 rounded-pill border border-border bg-surface/80 px-3 py-1 text-sm text-muted">
       <span class="relative flex size-2">
@@ -65,4 +66,5 @@ import GhostType from "./GhostType.tsx";
       </li>
     </ul>
   </div>
+  </DarkGradientBg>
 </section>
