@@ -88,7 +88,7 @@ function loadEmailJS() {
 
 function setStatus(message, tone) {
   status.textContent = message;
-  status.className = `min-h-6 text-sm ${tone === "error" ? "text-danger" : tone === "success" ? "text-success" : "text-muted"}`;
+  status.className = `min-h-6 text-center text-sm ${tone === "error" ? "text-danger" : tone === "success" ? "text-success" : "text-muted"}`;
 }
 
 // Button states: idle -> sending (spinner) -> sent (green, check), or back to idle on error.
@@ -110,7 +110,7 @@ form?.addEventListener("submit", async (e) => {
   setSubmit("sending");
   // Screen readers don't announce a button's text change, so say it in the live region too.
   // The text is visually hidden: the button already shows it.
-  status.className = "min-h-6 text-sm";
+  status.className = "min-h-6 text-center text-sm";
   status.innerHTML = '<span class="sr-only">Sending your message…</span>';
   try {
     const emailjs = await loadEmailJS();
