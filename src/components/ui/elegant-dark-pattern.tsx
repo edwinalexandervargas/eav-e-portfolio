@@ -29,16 +29,16 @@ export function AccentStreaks({ className }: { className?: string }) {
       className={cn("absolute inset-0", className)}
       style={{
         background:
-          "radial-gradient(100% 100% at 0% 0%, color-mix(in srgb, var(--c-fg) 12%, var(--c-bg)) 0%, var(--c-bg) 100%)",
+          "radial-gradient(100% 100% at 0% 0%, var(--c-hero-corner) 0%, var(--c-bg) 100%)",
         mask: "radial-gradient(125% 100% at 0% 0%, rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0.224) 88.2883%, rgba(0, 0, 0, 0) 100%)",
       }}
     >
       {STREAK_MASKS.map((mask, i) => (
         <div
           key={i}
-          className="absolute inset-0 opacity-20 [[data-theme=light]_&]:opacity-10"
+          className="absolute inset-0 opacity-20 [[data-theme=light]_&]:opacity-25"
           style={{
-            background: "linear-gradient(var(--c-accent) 0%, transparent 100%)",
+            background: "linear-gradient(var(--c-gold) 0%, transparent 100%)",
             mask,
             transform: "skewX(45deg)",
           }}

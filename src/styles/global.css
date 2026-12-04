@@ -29,6 +29,11 @@
   --c-accent: #e8b04b;
   --c-accent-strong: #f2c56b;
   --c-on-accent: #0a0a0b;
+  /* gold for fills and decoration (buttons, streaks, glows); accent stays for text and focus */
+  --c-gold: #e8b04b;
+  --c-gold-strong: #f2c56b;
+  --c-on-gold: #0a0a0b;
+  --c-hero-corner: color-mix(in srgb, var(--c-fg) 12%, var(--c-bg));
   --c-success: #34d399;
   --c-danger: #f87171;
   --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.5);
@@ -39,15 +44,20 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --c-bg: #ffffff;
-  --c-surface: #f7f7f8;
-  --c-surface-2: #f0f0f2;
-  --c-border: #e4e4e7;
+  /* warm off-white page with pure white cards on top */
+  --c-bg: #f7f6f3;
+  --c-surface: #ffffff;
+  --c-surface-2: #f1efea;
+  --c-border: #e6e3dc;
   --c-fg: #18181b;
   --c-muted: #52525b;
   --c-accent: #8a5a0c;
   --c-accent-strong: #6f4808;
   --c-on-accent: #ffffff;
+  --c-gold: #e3a83f;
+  --c-gold-strong: #d4972c;
+  --c-on-gold: #18181b;
+  --c-hero-corner: color-mix(in srgb, var(--c-gold) 22%, var(--c-bg));
   --c-success: #047857;
   --c-danger: #b91c1c;
   --shadow-card: 0 1px 2px rgb(16 16 20 / 0.06), 0 8px 24px -12px rgb(16 16 20 / 0.12);
@@ -67,6 +77,9 @@
   --color-accent: var(--c-accent);
   --color-accent-strong: var(--c-accent-strong);
   --color-on-accent: var(--c-on-accent);
+  --color-gold: var(--c-gold);
+  --color-gold-strong: var(--c-gold-strong);
+  --color-on-gold: var(--c-on-gold);
   --color-success: var(--c-success);
   --color-danger: var(--c-danger);
 
@@ -145,7 +158,7 @@
   @apply inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5 text-sm font-medium transition-[background-color,border-color,color] duration-200 ease-out-soft;
 }
 @utility btn-primary {
-  @apply btn bg-accent text-on-accent hover:bg-accent-strong;
+  @apply btn bg-gold text-on-gold hover:bg-gold-strong;
 }
 @utility btn-secondary {
   @apply btn border border-border bg-surface text-fg hover:border-muted/60;
@@ -173,10 +186,10 @@
 
 /* Soft accent glow behind sections (src/components/SectionGlow.astro) */
 .page-glow {
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--c-accent) 18%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c-gold) 18%, transparent), transparent);
 }
 :root[data-theme="light"] .page-glow {
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--c-accent) 12%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c-gold) 24%, transparent), transparent);
 }
 
 /* Featured project cards: a 3D look from light and shadow instead of movement.
@@ -194,11 +207,11 @@
 /* :root raises specificity so the gold edge beats the light-theme bevel above */
 :root .card-depth:hover,
 :root .card-depth:focus-within {
-  border-color: color-mix(in srgb, var(--c-accent) 60%, var(--c-border));
+  border-color: color-mix(in srgb, var(--c-gold) 70%, var(--c-border));
   box-shadow:
     var(--shadow-depth-hover),
-    0 0 0 1px color-mix(in srgb, var(--c-accent) 25%, transparent),
-    0 0 36px -8px color-mix(in srgb, var(--c-accent) 45%, transparent);
+    0 0 0 1px color-mix(in srgb, var(--c-gold) 25%, transparent),
+    0 0 36px -8px color-mix(in srgb, var(--c-gold) 45%, transparent);
 }
 
 /* ---------- Skills logo ring ---------- */
