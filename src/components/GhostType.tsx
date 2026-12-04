@@ -75,6 +75,12 @@ export interface GhostTypeProps {
   /** Click accepts the suggestion, or skips to the next one. */
   clickToAccept?: boolean;
   paused?: boolean;
+  /**
+   * Render the text and first completion already in place (no initial typing),
+   * then start cycling. Best for above-the-fold headlines: the full sentence is
+   * in the server HTML, so it paints immediately.
+   */
+  prefill?: boolean;
   onAccept?: (completion: string, index: number) => void;
   ref?: Ref<GhostTypeHandle>;
   className?: string;
@@ -87,9 +93,10 @@ interface State {
   index: number; // current completion
   shown: number; // streamed units of the current completion
   kept: number; // characters of the accepted ending left while backspacing
+  quiet: boolean; // accepted without the sweep (prefilled first sentence)
 }
 
-const START: State = { phase: "idle", typed: 0, index: 0, shown: 0, kept: 0 };
+const START: State = { phase: "idle", typed: 0, index: 0, shown: 0, kept: 0, quiet: false };
 const SELECT_MS = 420;
 const SWEEP_SPREAD_MS = 600;
 
@@ -133,6 +140,7 @@ export default function GhostType({
   pauseOnHover = true,
   clickToAccept = true,
   paused = false,
+  prefill = false,
   onAccept,
   ref,
   className = "",
@@ -140,7 +148,7 @@ export default function GhostType({
 }: GhostTypeProps) {
   const Root = as as "div";
   const rootRef = useRef<HTMLDivElement>(null);
-  const [s, setS] = useState<State>(START);
+  const [s, setS] = useState<State>(() => (prefill ? { ...START, typed: text.length } : START));
   const [started, setStarted] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -153,7 +161,7 @@ export default function GhostType({
   // Move on to the next completion (or stop on the last one when not looping).
   const advance = (st: State): State => {
     if (count === 0 || (st.index >= count - 1 && !loop)) return { ...st, phase: "done" };
-    return { ...st, phase: "thinking", index: (st.index + 1) % count, shown: 0, kept: 0 };
+    return { ...st, phase: "thinking", index: (st.index + 1) % count, shown: 0, kept: 0, quiet: false };
   };
 
   useEffect(() => {
@@ -186,7 +194,9 @@ export default function GhostType({
   }, [started, startOnView]);
 
   useEffect(() => {
-    if (started && s.phase === "idle") setS({ ...START, phase: "typing" });
+    if (!started || s.phase !== "idle") return;
+    setS(prefill && count ? { ...START, typed: text.length, phase: "accepted", quiet: true } : { ...START, phase: "typing" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [started, s.phase]);
 
   const active = started && !paused && !(pauseOnHover && hovered) && !reduced;
@@ -288,12 +298,13 @@ export default function GhostType({
   let ghost: string[] = [];
   if (reduced) solid = text + (completions[0] ?? "");
   else if (s.phase === "streaming" || s.phase === "suggested") ghost = units.slice(0, s.shown);
+  else if (s.phase === "idle" && prefill) accepted = completions[0] ?? "";
   else if (s.phase === "accepted" || s.phase === "selecting" || s.phase === "done") accepted = count ? current : "";
   else if (s.phase === "clearing") accepted = current.slice(0, s.kept);
 
   const showCaret = !reduced && s.phase !== "selecting";
   const blink = caretBlink && !["typing", "streaming", "clearing"].includes(s.phase);
-  const sweeping = sweep && s.phase === "accepted";
+  const sweeping = sweep && s.phase === "accepted" && !s.quiet;
   const charGap = Math.min(24, SWEEP_SPREAD_MS / Math.max(1, accepted.length));
 
   const rootStyle = {
