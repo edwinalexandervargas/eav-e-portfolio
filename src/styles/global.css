@@ -427,6 +427,7 @@
   .gt-sizer { visibility: hidden; }
   .gt-ghost { opacity: var(--gt-ghost, 0.38); }
   .gt-ghost > span { animation: gt-fade 180ms ease-out; }
+  .gt-ghost > .gt-pending { visibility: hidden; animation: none; }
   .gt-caret {
     display: inline-block;
     width: 0.07em;

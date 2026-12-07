@@ -295,9 +295,12 @@ export default function GhostType({
   // What to draw for the current step.
   let solid = text.slice(0, s.typed);
   let accepted = "";
+  // The whole ghost ending is laid out from the start, with units not yet
+  // streamed kept invisible, so each word wraps to its final line up front
+  // instead of jumping down once it outgrows the line.
   let ghost: string[] = [];
   if (reduced) solid = text + (completions[0] ?? "");
-  else if (s.phase === "streaming" || s.phase === "suggested") ghost = units.slice(0, s.shown);
+  else if (s.phase === "streaming" || s.phase === "suggested") ghost = units;
   else if (s.phase === "idle" && prefill) accepted = completions[0] ?? "";
   else if (s.phase === "accepted" || s.phase === "selecting" || s.phase === "done") accepted = count ? current : "";
   else if (s.phase === "clearing") accepted = current.slice(0, s.kept);
@@ -362,7 +365,9 @@ export default function GhostType({
           {ghost.length > 0 && (
             <span className="gt-ghost">
               {ghost.map((u, i) => (
-                <span key={i}>{u}</span>
+                <span key={i} className={i < s.shown ? undefined : "gt-pending"}>
+                  {u}
+                </span>
               ))}
             </span>
           )}
