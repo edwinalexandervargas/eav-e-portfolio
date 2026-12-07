@@ -151,9 +151,6 @@
 @utility section {
   @apply py-20 md:py-24;
 }
-@utility eyebrow {
-  @apply font-display text-sm font-medium tracking-wide text-accent;
-}
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5 text-sm font-medium transition-[background-color,border-color,color] duration-200 ease-out-soft;
 }
