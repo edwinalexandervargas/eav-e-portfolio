@@ -149,7 +149,7 @@
   @apply mx-auto w-full max-w-page px-5 sm:px-8;
 }
 @utility section {
-  @apply py-24 md:py-32;
+  @apply py-20 md:py-24;
 }
 @utility eyebrow {
   @apply font-display text-sm font-medium tracking-wide text-accent;
