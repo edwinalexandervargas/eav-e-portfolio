@@ -134,8 +134,79 @@ form?.addEventListener("submit", async (e) => {
   }
 });
 
-/* ---------- Rocket scroll button ---------- */
+/* ---------- Skills logo rings: spins that ease in and out ---------- */
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const orbits = [...document.querySelectorAll("[data-orbit]")];
+const orbitBtn = document.querySelector("[data-orbit-toggle]");
+const orbitIcon = document.querySelector("[data-orbit-icon]");
+
+if (orbits.length && !reduceMotion.matches) {
+  const SPEED = 14; // degrees per second
+  const EASE = 0.45; // seconds to roughly settle when slowing down or speeding up
+  let pausedByUser = false;
+
+  const rings = orbits.map((orbit, k) => {
+    const ring = orbit.querySelector(".orbit-ring");
+    if (!ring) return null;
+    // offset each ring so they don't move in lockstep
+    let angle = (k * 47) % 360;
+    let velocity = SPEED;
+    let hovering = false;
+    let onScreen = true;
+    let last = performance.now();
+    let frame = 0;
+
+    const tick = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
+      const target = pausedByUser || hovering ? 0 : SPEED;
+      velocity += (target - velocity) * (1 - Math.exp(-dt / EASE));
+      if (Math.abs(velocity) < 0.01 && target === 0) velocity = 0;
+      angle = (angle + velocity * dt) % 360;
+      ring.style.setProperty("--spin", `${angle}deg`);
+      frame = velocity === 0 && target === 0 ? 0 : requestAnimationFrame(tick);
+    };
+    const run = () => {
+      if (!frame && onScreen) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    ring.style.setProperty("--spin", `${angle}deg`);
+
+    orbit.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") {
+        hovering = true;
+        run();
+      }
+    });
+    orbit.addEventListener("pointerleave", () => {
+      hovering = false;
+      run();
+    });
+
+    // Don't spend frames while the ring is off screen
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (!onScreen) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else run();
+    }).observe(orbit);
+
+    return run;
+  }).filter(Boolean);
+
+  orbitBtn?.addEventListener("click", () => {
+    pausedByUser = !pausedByUser;
+    orbitBtn.setAttribute("aria-pressed", String(pausedByUser));
+    orbitBtn.setAttribute("aria-label", pausedByUser ? "Play logo animations" : "Pause logo animations");
+    orbitIcon?.setAttribute("href", pausedByUser ? "#i-play" : "#i-pause");
+    rings.forEach((run) => run());
+  });
+}
+
+/* ---------- Rocket scroll button ---------- */
 const rocket = document.querySelector("[data-rocket]");
 if (rocket) {
   const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
