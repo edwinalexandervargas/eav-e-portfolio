@@ -149,7 +149,7 @@
   @apply mx-auto w-full max-w-page px-5 sm:px-8;
 }
 @utility section {
-  @apply py-20 md:py-24;
+  @apply py-16 md:py-20;
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5 text-sm font-medium transition-[background-color,border-color,color] duration-200 ease-out-soft;
