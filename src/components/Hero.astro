@@ -1,5 +1,4 @@
 ---
-import GhostType from "./GhostType.tsx";
 import { DarkGradientBg } from "@/components/ui/elegant-dark-pattern";
 ---
 <section id="top" class="relative isolate overflow-hidden" aria-labelledby="hero-title">
@@ -14,30 +13,9 @@ import { DarkGradientBg } from "@/components/ui/elegant-dark-pattern";
     </p>
 
     <p class="reveal mt-8 font-display text-lg text-muted">Complex workflows don't need complex software.</p>
-    <div class="reveal mt-3">
-      {/* streamBy="char" streams at streamSpeed / 3, so 135 = 45ms per letter, matching typeSpeed */}
-      <GhostType
-        client:load
-        as="h1"
-        id="hero-title"
-        text="I build"
-        completions={[" the simple version.", " fast, accessible React interfaces.", " production sites for real clients."]}
-        textColor="var(--c-fg)"
-        accentColor="var(--c-accent)"
-        align="left"
-        startOnView={false}
-        pauseOnHover={false}
-        thinkDelay={250}
-        typeSpeed={45}
-        streamBy="char"
-        streamSpeed={135}
-        acceptDelay={850}
-        holdDelay={1500}
-        hint={false}
-      />
-    </div>
+    <h1 id="hero-title" class="reveal mt-3 text-hero font-semibold">I build the simple version.</h1>
     <p class="reveal mt-6 max-w-2xl text-lead text-muted">
-      I'm Edwin Alexander Vargas, and I learn by building. I take an idea, break it a few times, and keep going until it comes to life.
+      I'm Edwin Alexander Vargas, a frontend developer building fast, accessible interfaces in React and TypeScript.
     </p>
 
     <div class="reveal mt-10 flex flex-wrap items-center gap-3">
