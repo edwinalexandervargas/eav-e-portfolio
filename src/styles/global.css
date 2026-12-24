@@ -35,6 +35,7 @@
   --c-on-gold: #0a0a0b;
   --c-hero-corner: color-mix(in srgb, var(--c-fg) 12%, var(--c-bg));
   --c-success: #34d399;
+  --c-on-success: #0a0a0b;
   --c-danger: #f87171;
   --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.5);
   --shadow-card-hover: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 2px 4px rgb(0 0 0 / 0.4), 0 20px 40px -12px rgb(0 0 0 / 0.6);
@@ -59,6 +60,7 @@
   --c-on-gold: #18181b;
   --c-hero-corner: color-mix(in srgb, var(--c-gold) 22%, var(--c-bg));
   --c-success: #047857;
+  --c-on-success: #ffffff;
   --c-danger: #b91c1c;
   --shadow-card: 0 1px 2px rgb(16 16 20 / 0.06), 0 8px 24px -12px rgb(16 16 20 / 0.12);
   --shadow-card-hover: 0 2px 4px rgb(16 16 20 / 0.06), 0 20px 40px -16px rgb(16 16 20 / 0.2);
@@ -81,6 +83,7 @@
   --color-gold-strong: var(--c-gold-strong);
   --color-on-gold: var(--c-on-gold);
   --color-success: var(--c-success);
+  --color-on-success: var(--c-on-success);
   --color-danger: var(--c-danger);
 
   --shadow-card: var(--shadow-card);
