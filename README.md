@@ -29,6 +29,7 @@ npm install
 npm run dev       # local dev server at http://localhost:4321
 npm run build     # static build into dist/
 npm run preview   # serve the built site
+npm run test:e2e  # contact form tests in a real browser (first run: npx playwright install chromium)
 ```
 
 Sections live in `src/components/`, the page shell (head, meta, theme script) in `src/layouts/Layout.astro`, and static files (images, fonts, resume) in `public/Assets/`.
