@@ -68,23 +68,11 @@ if ("IntersectionObserver" in window) {
   revealEls.forEach((el) => el.classList.add("is-visible"));
 }
 
-/* ---------- Contact form (EmailJS loads only when someone sends a message) ---------- */
+/* ---------- Contact form (sent by the server function in api/contact.js) ---------- */
 const form = document.querySelector("[data-contact-form]");
 const status = form?.querySelector("[data-form-status]");
 const submit = form?.querySelector("[data-submit]");
-const EMAILJS = { publicKey: "dbLyKxuFSb-dZwgDR", service: "service_yep9wjg", template: "template_7lhjvjq" };
 const EMAIL = "edwin@edwinvargas.dev";
-
-function loadEmailJS() {
-  if (window.emailjs) return Promise.resolve(window.emailjs);
-  return new Promise((resolve, reject) => {
-    const s = document.createElement("script");
-    s.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
-    s.onload = () => resolve(window.emailjs);
-    s.onerror = reject;
-    document.head.append(s);
-  });
-}
 
 function setStatus(message, tone) {
   status.textContent = message;
@@ -113,8 +101,19 @@ form?.addEventListener("submit", async (e) => {
   status.className = "min-h-6 text-center text-sm";
   status.innerHTML = '<span class="sr-only">Sending your message…</span>';
   try {
-    const emailjs = await loadEmailJS();
-    await emailjs.sendForm(EMAILJS.service, EMAILJS.template, form, { publicKey: EMAILJS.publicKey });
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    });
+    // 400 means the visitor can fix it, so show the server's message
+    if (response.status === 400) {
+      const { error } = await response.json();
+      setSubmit("idle");
+      setStatus(error, "error");
+      return;
+    }
+    if (!response.ok) throw new Error(`/api/contact returned ${response.status}`);
     form.reset();
     setSubmit("sent");
     setStatus("Thanks, I'll get back to you soon.", "success");
@@ -128,7 +127,7 @@ form?.addEventListener("submit", async (e) => {
       { once: true },
     );
   } catch (err) {
-    console.error("Contact form failed:", err?.status, err?.text ?? err);
+    console.error("Contact form failed:", err);
     setSubmit("idle");
     setStatus(`Something went wrong. Please email me directly at ${EMAIL}.`, "error");
   }

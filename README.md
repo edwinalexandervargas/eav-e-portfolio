@@ -10,7 +10,7 @@ Personal portfolio: featured projects, skills, background and contact.
 - React + TypeScript for islands ([Border Beam](https://libraries.dev/beam) on the contact form)
 - Tailwind CSS v4 (Vite plugin), with design tokens in `src/styles/global.css`
 - A small vanilla JS module (`src/scripts/main.js`): theme toggle, mobile menu, scroll reveal, contact form
-- EmailJS for the contact form, loaded only when a message is sent
+- Contact form handled by a Vercel function (`api/contact.js`) that sends email through Resend. Needs `RESEND_API_KEY` in Vercel
 - Self-hosted Geist and Inter variable fonts; WebP/AVIF images
 - Tech logos from [Devicon](https://devicon.dev) (MIT)
 
