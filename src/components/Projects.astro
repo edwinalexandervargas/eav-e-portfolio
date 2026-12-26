@@ -1,22 +1,21 @@
 ---
 import SectionGlow from "./SectionGlow.astro";
 ---
-<section id="projects" class="section relative" aria-labelledby="projects-title">
+<section id="projects" class="relative pt-6 pb-16 md:pb-20" aria-labelledby="projects-title">
   <SectionGlow side="left" spill={false} />
   <div class="container-page">
     <div class="reveal max-w-2xl">
       <h2 id="projects-title" class="text-h2 font-semibold">Featured projects</h2>
-      <p class="mt-4 text-muted">Shipped and deployed, from a client's business site to apps people use with friends.</p>
     </div>
 
-    <ul class="mt-14 grid gap-6 md:grid-cols-2" role="list">
+    <ul class="mt-6 grid gap-6 md:grid-cols-2" role="list">
       <!-- AP Plumbing (full width, screenshot beside the text from lg up) -->
       <li class="reveal md:col-span-2">
         <article class="card card-lift card-depth group flex h-full flex-col overflow-hidden lg:flex-row">
           <picture class="block aspect-16/10 overflow-hidden border-b border-border bg-surface-2 lg:w-[58%] lg:shrink-0 lg:border-r lg:border-b-0">
-            <source type="image/avif" srcset="/Assets/img/ap-plumbing-v2-640.avif 640w, /Assets/img/ap-plumbing-v2-1280.avif 1280w" sizes="(min-width: 1024px) 640px, 100vw" />
-            <source type="image/webp" srcset="/Assets/img/ap-plumbing-v2-640.webp 640w, /Assets/img/ap-plumbing-v2-1280.webp 1280w" sizes="(min-width: 1024px) 640px, 100vw" />
-            <img src="/Assets/img/ap-plumbing-v2-1280.webp" width="1280" height="800" loading="lazy" decoding="async" alt="AP Plumbing &amp; Rooter homepage: Fast &amp; Reliable Plumbing Services, with Call Now and Get a Free Quote buttons and a photo of owner Angel Perez" class="size-full object-cover object-top transition-transform duration-500 ease-out-soft group-hover:scale-[1.02]" />
+            <source type="image/avif" srcset="/Assets/img/ap-plumbing-v3-640.avif 640w, /Assets/img/ap-plumbing-v3-1280.avif 1280w" sizes="(min-width: 1024px) 640px, 100vw" />
+            <source type="image/webp" srcset="/Assets/img/ap-plumbing-v3-640.webp 640w, /Assets/img/ap-plumbing-v3-1280.webp 1280w" sizes="(min-width: 1024px) 640px, 100vw" />
+            <img src="/Assets/img/ap-plumbing-v3-1280.webp" width="1280" height="800" loading="lazy" decoding="async" alt="AP Plumbing &amp; Rooter homepage: Your Local Plumber in the San Gabriel Valley, with Call Now and Get a Free Quote buttons and a 5.0 Google review rating" class="size-full object-cover object-top transition-transform duration-500 ease-out-soft group-hover:scale-[1.02]" />
           </picture>
           <div class="flex flex-1 flex-col p-6 sm:p-7 lg:justify-center lg:p-8">
             <div class="flex flex-wrap items-center gap-2">
@@ -49,8 +48,8 @@ import SectionGlow from "./SectionGlow.astro";
           <div class="flex flex-1 flex-col p-6 sm:p-7">
             <h3 class="text-h3 font-semibold">Poker Table</h3>
             <p class="mt-3 text-muted">
-              Play-money Texas Hold'em for 2 to 8 friends across devices. The server deals and checks every move,
-              and the game engine is written test-first and covered by 340+ Vitest tests.
+              Play-money Texas Hold'em for 2 to 8 friends. A 400-game stress test caught a stalled-hand bug that
+              134 hand-written tests missed.
             </p>
             <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tech stack">
               <li class="tag">React</li><li class="tag">TypeScript</li><li class="tag">Vite</li><li class="tag">Zustand</li><li class="tag">Tailwind CSS</li><li class="tag">Firebase</li><li class="tag">Cloud Functions</li><li class="tag">Vitest</li>
@@ -83,9 +82,8 @@ import SectionGlow from "./SectionGlow.astro";
               <h3 class="text-h3 font-semibold">Kingpin</h3>
             </div>
             <p class="mt-3 text-muted">
-              Bowling league and practice tracker: ball-by-ball score sheets, pin-leave tracking, live bingo and
-              3-6-9 side pots, and stats by oil pattern. Guest mode lets anyone try it without an account. Covered
-              by 310+ Vitest tests.
+              Bowling league and practice tracker with ball-by-ball scoring, live side pots and a no-account guest
+              mode. Covered by 310+ Vitest tests.
             </p>
             <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tech stack">
               <li class="tag">React</li><li class="tag">TypeScript</li><li class="tag">Vite</li><li class="tag">Tailwind CSS</li><li class="tag">Zustand</li><li class="tag">Supabase</li><li class="tag">Vitest</li>
@@ -105,27 +103,33 @@ import SectionGlow from "./SectionGlow.astro";
         <li class="card card-lift flex flex-col p-5">
           <p class="font-display font-semibold text-fg">Summarist</p>
           <p class="mt-2 text-sm text-muted">Book-summary app with sign-in, a personalized feed, an audio player, a saved library and Stripe plan checkout, built during an advanced frontend internship.</p>
-          <p class="mt-4 text-xs text-muted">Next.js · Redux Toolkit · Firebase · Stripe</p>
+          <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tech stack">
+            <li class="tag">Next.js</li><li class="tag">Redux Toolkit</li><li class="tag">Firebase</li><li class="tag">Stripe</li>
+          </ul>
           <div class="mt-auto flex gap-4 pt-4">
-            <a href="https://summarist-app-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-link">Live<svg class="size-3.5" aria-hidden="true"><use href="#i-arrow" /></svg><span class="sr-only"> Summarist (opens in a new tab)</span></a>
+            <a href="https://summarist-app-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-link">Live site<svg class="size-3.5" aria-hidden="true"><use href="#i-arrow" /></svg><span class="sr-only"> Summarist (opens in a new tab)</span></a>
             <a href="https://github.com/edwinalexandervargas/summarist-app" target="_blank" rel="noopener noreferrer" class="text-link">Code<svg class="size-3.5" aria-hidden="true"><use href="#i-arrow" /></svg><span class="sr-only"> Summarist (opens in a new tab)</span></a>
           </div>
         </li>
         <li class="card card-lift flex flex-col p-5">
           <p class="font-display font-semibold text-fg">NFT Marketplace</p>
           <p class="mt-2 text-sm text-muted">Internship app with live data carousels, skeleton loading and dynamic routes, shipped one feature branch and pull request at a time.</p>
-          <p class="mt-4 text-xs text-muted">React · Axios · Bootstrap</p>
+          <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tech stack">
+            <li class="tag">React</li><li class="tag">Axios</li><li class="tag">Bootstrap</li>
+          </ul>
           <div class="mt-auto flex gap-4 pt-4">
-            <a href="https://edwin-internship.vercel.app" target="_blank" rel="noopener noreferrer" class="text-link">Live<svg class="size-3.5" aria-hidden="true"><use href="#i-arrow" /></svg><span class="sr-only"> NFT Marketplace (opens in a new tab)</span></a>
+            <a href="https://edwin-internship.vercel.app" target="_blank" rel="noopener noreferrer" class="text-link">Live site<svg class="size-3.5" aria-hidden="true"><use href="#i-arrow" /></svg><span class="sr-only"> NFT Marketplace (opens in a new tab)</span></a>
             <a href="https://github.com/edwinalexandervargas/edwin-internship" target="_blank" rel="noopener noreferrer" class="text-link">Code<svg class="size-3.5" aria-hidden="true"><use href="#i-arrow" /></svg><span class="sr-only"> NFT Marketplace (opens in a new tab)</span></a>
           </div>
         </li>
         <li class="card card-lift flex flex-col p-5">
           <p class="font-display font-semibold text-fg">Apple MacBook Pro Page</p>
           <p class="mt-2 text-sm text-muted">Product page recreation with interactive 3D models, scroll-driven animation and video textures.</p>
-          <p class="mt-4 text-xs text-muted">React · Three.js · GSAP · Zustand</p>
+          <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tech stack">
+            <li class="tag">React</li><li class="tag">Three.js</li><li class="tag">GSAP</li><li class="tag">Zustand</li>
+          </ul>
           <div class="mt-auto flex gap-4 pt-4">
-            <a href="https://apple-clone-three-eta.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-link">Live<svg class="size-3.5" aria-hidden="true"><use href="#i-arrow" /></svg><span class="sr-only"> Apple page (opens in a new tab)</span></a>
+            <a href="https://apple-clone-three-eta.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-link">Live site<svg class="size-3.5" aria-hidden="true"><use href="#i-arrow" /></svg><span class="sr-only"> Apple page (opens in a new tab)</span></a>
             <a href="https://github.com/edwinalexandervargas/Apple-Clone" target="_blank" rel="noopener noreferrer" class="text-link">Code<svg class="size-3.5" aria-hidden="true"><use href="#i-arrow" /></svg><span class="sr-only"> Apple page (opens in a new tab)</span></a>
           </div>
         </li>

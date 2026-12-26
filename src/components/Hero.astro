@@ -3,27 +3,28 @@ import { DarkGradientBg } from "@/components/ui/elegant-dark-pattern";
 ---
 <section id="top" class="relative isolate overflow-hidden" aria-labelledby="hero-title">
   <DarkGradientBg className="min-h-0">
-  <div class="container-page pt-12 pb-12 md:pt-32 md:pb-16">
+  <div class="container-page pt-10 pb-4 md:pt-12">
     <p class="reveal inline-flex items-center gap-2 rounded-pill border border-border bg-surface/80 px-3 py-1 text-sm text-muted">
       <span class="relative flex size-2">
         <span class="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60 motion-reduce:hidden"></span>
         <span class="relative inline-flex size-2 rounded-full bg-success"></span>
       </span>
-      Frontend Developer · Open to roles
+      Open to Frontend Roles
     </p>
 
-    <p class="reveal mt-8 font-display text-lg text-muted">Complex workflows don't need complex software.</p>
-    <h1 id="hero-title" class="reveal mt-3 text-hero font-semibold">I build the simple version.</h1>
-    <p class="reveal mt-6 max-w-2xl text-lead text-muted">
-      I'm Edwin Alexander Vargas, a frontend developer building fast, accessible interfaces in React and TypeScript.
+    <h1 id="hero-title" class="reveal mt-5 max-w-3xl text-hero font-semibold">I build React and TypeScript apps</h1>
+    <p class="reveal mt-5 max-w-2xl text-lead text-muted">
+      I'm Edwin Alexander Vargas, a frontend developer who likes building ideas and breaking them until they work.
     </p>
 
-    <div class="reveal mt-10 flex flex-wrap items-center gap-3">
+    <div class="reveal mt-7 flex flex-wrap items-center gap-3">
       <a href="#projects" class="btn-primary px-6 py-3 text-base">View projects</a>
+      <!-- Phones only: wider screens already have Resume in the header -->
+      <a href="/Assets/Resume.pdf" download="Edwin-Alexander-Vargas-Resume.pdf" class="btn-secondary px-6 py-3 text-base sm:hidden">Resume</a>
       <a href="#contact" class="btn-secondary px-6 py-3 text-base">Contact me</a>
     </div>
 
-    <ul class="reveal mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted" aria-label="Profiles and contact">
+    <ul class="reveal mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted" aria-label="Profiles and contact">
       <li>
         <a href="https://github.com/edwinalexandervargas" target="_blank" rel="noopener noreferrer" class="-my-2.5 inline-flex items-center gap-2 py-2.5 transition-colors hover:text-fg">
           <svg class="size-4" aria-hidden="true"><use href="#i-github" /></svg>GitHub<span class="sr-only"> (opens in a new tab)</span>
